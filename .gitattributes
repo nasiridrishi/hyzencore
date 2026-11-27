@@ -1,0 +1,19 @@
+# Keep line endings sane across Windows dev + Linux box.
+# Shell scripts and the gradle wrapper MUST stay LF or they break on the box.
+* text=auto eol=lf
+
+*.sh    text eol=lf
+gradlew text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.service text eol=lf
+*.manifest text eol=lf
+
+# Windows-only launchers keep CRLF.
+*.bat       text eol=crlf
+gradlew.bat text eol=crlf
+
+# Binaries.
+*.jar binary
+*.png binary
+*.zst binary

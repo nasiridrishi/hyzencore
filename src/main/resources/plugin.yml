@@ -1,0 +1,318 @@
+name: HyzenCore
+version: 0.1.0
+main: com.hyzensmp.core.HyzenCore
+api-version: '1.21'
+folia-supported: true
+author: Nasir
+description: Core gameplay plugin for Hyzen SMP (homes, TPA, chat ranks, economy, combat tag, shops, auction house).
+softdepend: [LuckPerms, PlaceholderAPI, VaultUnlocked, Vault, WorldGuard, GrimAC]
+# Enable before JustRTP so our Vault economy is registered when JustRTP checks for one.
+loadbefore: [JustRTP]
+
+# Fetched by Paper's library loader at boot, so neither is shaded into the jar.
+libraries:
+  - org.postgresql:postgresql:42.7.13
+  - com.zaxxer:HikariCP:7.1.0
+
+commands:
+  hyzencore:
+    description: HyzenCore admin command.
+    usage: /hyzencore [reload|info|broadcast-restart <minutes> [reason]|broadcast-restart cancel]
+    aliases: [hz]
+  # TEMPORARY, delete with com.hyzensmp.core.dev once the auction house is proven.
+  dbtest:
+    description: Storage benchmark and edge-case probe.
+    usage: /dbtest latency|bulk|concurrent|ah|audit|edge|sell|money|gui|seed|unseed|cleanup [size] [threads]
+  sethome:
+    description: Save your location as a home.
+    usage: /sethome [name]
+  home:
+    description: Teleport to one of your homes.
+    usage: /home [name]
+  delhome:
+    description: Delete one of your homes.
+    usage: /delhome <name>
+  homes:
+    description: List your homes.
+    usage: /homes
+  tpa:
+    description: Ask to teleport to a player.
+    usage: /tpa <player>
+  tpahere:
+    description: Ask a player to teleport to you.
+    usage: /tpahere <player>
+  tpaccept:
+    description: Accept a pending teleport request.
+    usage: /tpaccept [player]
+    aliases: [tpyes]
+  tpdeny:
+    description: Reject a pending teleport request.
+    usage: /tpdeny [player]
+    aliases: [tpno]
+  tptoggle:
+    description: Toggle whether you receive teleport requests.
+    usage: /tptoggle
+  balance:
+    description: Show your balance.
+    usage: /balance [player]
+    aliases: [bal, money]
+  pay:
+    description: Pay another player.
+    usage: /pay <player> <amount>
+  baltop:
+    description: Show the richest players.
+    usage: /baltop
+  economy:
+    description: Staff balance management.
+    usage: /economy <give|take|set> <player> <amount>
+    aliases: [eco]
+  shop:
+    description: Open the server shop.
+    usage: /shop
+    aliases: [store]
+  sell:
+    description: Open the sell window, or sell the item in your hand.
+    usage: /sell [hand]
+  sellall:
+    description: Sell all sellable items, or all of one item.
+    usage: /sellall [item]
+  worth:
+    description: See what an item sells for, or browse every price.
+    usage: /worth [item|list]
+  sellhistory:
+    description: Your past sales to the server.
+    usage: /sellhistory
+  rules:
+    description: Show the server rules.
+    usage: /rules
+  msg:
+    description: Send a private message.
+    usage: /msg <player> <message>
+    aliases: [tell, w, whisper, pm]
+  reply:
+    description: Reply to your last private message.
+    usage: /reply <message>
+    aliases: [r]
+  settings:
+    description: Your preferences (teleport requests, chat, payments, messages).
+    usage: /settings
+  ah:
+    description: The auction house.
+    usage: /ah [browse|search|buy|sell|cancel|mailbox|claims|claim|mine]
+    aliases: [auction, auctionhouse]
+  orders:
+    description: Buy orders. Post what you want to buy, or deliver to someone else's order.
+    usage: /orders [create|fill|cancel|mine|list]
+    aliases: [order, buyorders]
+  vanish:
+    description: Hide from players (staff).
+    usage: /vanish
+    aliases: [v]
+  staffchat:
+    description: Talk in staff chat, or toggle it for everything you type.
+    usage: /staffchat [message]
+    aliases: [sc]
+  staffmode:
+    description: Vanish, flight and no damage while moderating (staff).
+    usage: /staffmode
+  # Plugin labels and aliases win over vanilla's /ban and /pardon (VanillaCommandWrapper.canBeOverriden).
+  # permission: hides these from non-staff; Paper then answers them with its own no-permission line.
+  ban:
+    description: Ban a player for a while, or for good.
+    usage: /ban <player> <reason> <duration|blacklist>
+    permission: hyzen.staff.ban
+  unban:
+    description: Lift a player's ban.
+    usage: /unban <player> [reason]
+    aliases: [pardon]
+    permission: hyzen.staff.ban
+  banhistory:
+    description: Every ban a player has had.
+    usage: /banhistory <player>
+    permission: hyzen.staff.ban
+  banrollback:
+    description: Lift every active ban one staff member issued.
+    usage: /banrollback <staff|console> [confirm]
+    permission: hyzen.staff.ban.rollback
+  mute:
+    description: Stop a player chatting for a while.
+    usage: /mute <player> <reason> <duration>
+    permission: hyzen.staff.mute
+  unmute:
+    description: Lift a player's mute.
+    usage: /unmute <player> [reason]
+    permission: hyzen.staff.mute
+  warnings:
+    description: A player's chat filter warnings and mutes.
+    usage: /warnings <player>
+    permission: hyzen.staff.warnings
+  sus:
+    description: Review players the anti-cheat has flagged.
+    usage: /sus [player] | /sus clear <player>
+  totempop:
+    description: Pop a player's totem and time how fast they re-equip one.
+    usage: /totempop <player>
+  leaderboard:
+    description: Top players for money, kills, mob kills and playtime.
+    usage: /leaderboard [money|kills|mobkills|playtime] [daily|weekly|monthly|alltime]
+    aliases: [lb, top, leaderboards]
+  daily:
+    description: Your daily reward, login streak and starter goals.
+    usage: /daily [claim]
+    aliases: [rewards]
+  perf:
+    description: Server performance (TPS, MSPT, chunks, entities).
+    usage: /perf
+    aliases: [lag]
+  hc:
+    description: Your Hyzen Coins, someone else's, or the top players.
+    usage: /hc [player|top] | /hc give|take|set <player> <amount>
+    aliases: [hyzencoins]
+  hcshop:
+    description: Spend Hyzen Coins on rare items.
+    usage: /hcshop
+    aliases: [coinshop]
+  bounty:
+    description: The biggest bounties, one player's bounty, or put money on someone's head.
+    usage: /bounty [player] [amount] | /bounty admin remove <player>
+    aliases: [bounties]
+  friend:
+    description: Your friends menu, or add, remove, accept and deny friends.
+    usage: /friend [add|remove|accept|deny <player>|list]
+    aliases: [friends]
+  party:
+    description: A party for playing together, with its own chat and no friendly fire.
+    usage: /party [invite|kick <player>|accept [player]|leave|chat [message]]
+  clan:
+    description: Your clan, with a tag before your name in chat and a clan chat.
+    usage: /clan [create <name> <tag>|invite|kick <player>|accept [clan]|leave|disband|chat [message]|info [clan]]
+    aliases: [clans]
+  crates:
+    description: Buy and open crate keys for cosmetics.
+    usage: /crates | /crates give <player|uuid> <keys> [ref]
+    aliases: [crate]
+  cosmetics:
+    description: Pick the chat tag and trail you wear.
+    usage: /cosmetics
+    aliases: [cosmetic]
+
+permissions:
+  hyzen.admin:
+    description: Access to HyzenCore admin commands.
+    default: op
+  hyzen.cooldown.bypass:
+    description: Never rate-limited. Per-command is hyzen.cooldown.bypass.<command>.
+    default: op
+  hyzen.homes.unlimited:
+    description: Bypass the home limit.
+    default: op
+  # Per-rank limits are granted as hyzen.homes.<number> via LuckPerms (e.g. hyzen.homes.5).
+  hyzen.economy.balance.others:
+    description: View other players' balances.
+    default: op
+  hyzen.economy.admin:
+    description: Give, take or set player balances.
+    default: op
+  hyzen.combat.bypass:
+    description: Never get combat-tagged or blocked (staff/build).
+    default: false
+  hyzen.settings.bypass:
+    description: Message players who turned private messages off (staff).
+    default: op
+  hyzen.auction.use:
+    description: Use the auction house.
+    default: true
+  hyzen.auction.admin:
+    description: Auction house admin and debug subcommands.
+    default: op
+  hyzen.auction.listings.unlimited:
+    description: Bypass the auction listing cap.
+    default: op
+  # Per-rank caps are granted as hyzen.auction.listings.<number> via LuckPerms.
+  hyzen.staff.chat:
+    description: Staff chat, and seeing vanished staff. The "is staff" permission.
+    default: op
+  hyzen.staff.vanish:
+    description: Use /vanish.
+    default: op
+  hyzen.staff.mode:
+    description: Use /staffmode.
+    default: op
+  hyzen.staff.ban:
+    description: Timed bans, /unban and /banhistory.
+    default: op
+  hyzen.staff.ban.permanent:
+    description: Blacklist (ban with no expiry), and lift a blacklist.
+    default: op
+  hyzen.staff.ban.rollback:
+    description: Lift every active ban one staff member issued.
+    default: op
+  hyzen.staff.mute:
+    description: Use /mute and /unmute.
+    default: op
+  hyzen.staff.warnings:
+    description: Use /warnings to see a player's chat warnings and mutes.
+    default: op
+  hyzen.chatfilter.bypass:
+    description: Chat, /msg, signs and listing names skip the swear filter. Granted, never default.
+    default: false
+  hyzen.staff.sus:
+    description: Open /sus and review flagged players.
+    default: op
+  hyzen.staff.sus.manage:
+    description: Clear a player's /sus record, and teleport to them from /sus.
+    default: op
+  hyzen.staff.alerts:
+    description: Receive HyzenCore's own alerts (auto-totem, slow ticks).
+    default: op
+  hyzen.staff.totempop:
+    description: Use /totempop to test a player's re-totem speed.
+    default: op
+  hyzen.leaderboards.admin:
+    description: Reset, refresh and inspect leaderboards.
+    default: op
+  hyzen.leaderboards.exempt:
+    description: Kept off every leaderboard (staff). Granted, never default, so ops still rank.
+    default: false
+  hyzen.protection.bypass:
+    description: Place, break, pick up, drop and use banned items, and place past the per-chunk entity caps.
+    default: op
+  hyzen.rewards.daily:
+    description: Use /daily and claim the daily reward.
+    default: true
+  hyzen.rewards.admin:
+    description: Look up any player's rewards with /daily info.
+    default: op
+  hyzen.staff.perf:
+    description: Use /perf to see TPS, MSPT, chunks and entities.
+    default: op
+  hyzen.coins.admin:
+    description: Give, take or set Hyzen Coins, and see why a player earns at the rate they do.
+    default: op
+  hyzen.bounty.use:
+    description: Place bounties and see them with /bounty.
+    default: true
+  hyzen.bounty.admin:
+    description: Remove every bounty on a player with /bounty admin remove, refunding the placers.
+    default: op
+  hyzen.friends.use:
+    description: Add friends and open the friends menu with /friend.
+    default: true
+  hyzen.party.use:
+    description: Make and join parties with /party.
+    default: true
+  hyzen.clans.use:
+    description: Make, join and talk in clans with /clan.
+    default: true
+  hyzen.clans.admin:
+    description: Disband any clan with /clan admin disband, for example one with an offensive name.
+    default: op
+  hyzen.crates.use:
+    description: Buy and open crate keys with /crates.
+    default: true
+  hyzen.crates.admin:
+    description: Give free crate keys with /crates give, for staff, vote rewards and the store.
+    default: op
+  hyzen.cosmetics.use:
+    description: Wear owned cosmetics with /cosmetics.
+    default: true

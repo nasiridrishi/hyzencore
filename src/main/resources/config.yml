@@ -1,0 +1,1196 @@
+# HyzenCore configuration.
+# Colours use MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+
+storage:
+  # file = one YAML document per player under data/. postgres = the same documents in a database,
+  # and the only backend the auction house can run on.
+  type: file
+  postgres:
+    # ${VAR} reads the environment, so credentials stay out of the repo.
+    host: "${HYZEN_DB_HOST}"
+    port: "${HYZEN_DB_PORT}"
+    database: "${HYZEN_DB_NAME}"
+    user: "${HYZEN_DB_USER}"
+    password: "${HYZEN_DB_PASSWORD}"
+    pool-size: 6
+
+messages:
+  prefix: "<gradient:#ff6a00:#ee0979>Hyzen</gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<red>You don't have permission to do that."
+  player-only: "<red>Only players can use this command."
+  internal-error: "<red>Something went wrong. A staff member has been notified."
+  reloaded: "<green>Configuration reloaded."
+  info: "<gray>HyzenCore <white><version></white> — enabled modules: <white><modules></white>"
+  teleport-failed: "<red>Teleport failed. Try again."
+  cooldown: "<red>Slow down. <white><seconds></white>s before you can use <white>/<command></white> again."
+  # homes module
+  homes-loading: "<yellow>Your homes are still loading. Try again in a moment."
+  home-set: "<green>Home '<white><home></white>' set."
+  home-deleted: "<green>Home '<white><home></white>' deleted."
+  home-teleported: "<green>Teleported to '<white><home></white>'."
+  home-world-blocked: "<red>You can't set a home here. Head out with <white>/rtp</white> first."
+  home-invalid-name: "<red>Home names may only use lowercase letters, numbers and underscores (max 32)."
+  home-limit-reached: "<red>You have reached your home limit (<white><limit></white>). Delete one first."
+  home-unknown: "<red>No home named '<white><home></white>'. Your homes: <gray><homes></gray>"
+  delhome-usage: "<red>Usage: /delhome <name>"
+  homes-empty: "<gray>You have no homes yet. Limit: <white><limit></white>. Set one with /sethome."
+  homes-list: "<gray>Homes (<white><count></white>/<white><limit></white>): <white><homes></white>"
+  # shared teleport
+  cannot-teleport-now: "<red>You can't teleport right now."
+  player-not-found: "<red>Player '<white><player></white>' is not online."
+  # tpa module
+  tpa-usage: "<red>Usage: /tpa <player>"
+  tpahere-usage: "<red>Usage: /tpahere <player>"
+  tpa-self: "<red>You can't send a teleport request to yourself."
+  tpa-target-not-accepting: "<red><white><player></white> is not accepting teleport requests."
+  tpahere-target-not-accepting: "<red><white><player></white> is not accepting summon requests."
+  tpa-sent: "<green>Teleport request sent to <white><player></white>. <gray>(/tpaccept on their end)</gray>"
+  tpa-received: "<white><player></white> <gray>wants to teleport to you.</gray> <green>/tpaccept</green> <dark_gray>·</dark_gray> <red>/tpdeny</red> <gray>(<white><seconds></white>s)</gray>"
+  tpahere-received: "<white><player></white> <gray>wants you to teleport to them.</gray> <green>/tpaccept</green> <dark_gray>·</dark_gray> <red>/tpdeny</red> <gray>(<white><seconds></white>s)</gray>"
+  tpa-none-pending: "<red>You have no pending teleport requests."
+  tpa-none-from: "<red>No pending request from '<white><player></white>'."
+  tpa-teleported: "<green>Teleporting..."
+  tpa-completed: "<green><white><player></white> teleported to you."
+  tpa-cancelled: "<yellow>The teleport was cancelled."
+  tpa-other-offline: "<red>The other player is no longer available."
+  tpa-denied: "<yellow>Teleport request denied."
+  tpa-denied-by: "<yellow><white><player></white> denied your teleport request."
+  tpa-toggle-on: "<green>You are now accepting teleport requests."
+  tpa-toggle-off: "<yellow>You are no longer accepting teleport requests."
+  # economy module
+  balance-self: "<gray>Balance: <gold><amount></gold>"
+  balance-other: "<white><player></white><gray>'s balance: <gold><amount></gold>"
+  pay-not-accepting: "<red><white><player></white> is not accepting payments."
+  pay-usage: "<red>Usage: /pay <player> <amount>"
+  pay-self: "<red>You can't pay yourself."
+  pay-invalid-amount: "<red>Enter a valid amount (positive, max 2 decimals)."
+  pay-insufficient: "<red>You don't have enough. Balance: <gold><amount></gold>"
+  pay-sent: "<green>Paid <gold><amount></gold> to <white><player></white>."
+  pay-received: "<green>Received <gold><amount></gold> from <white><player></white>."
+  baltop-header: "<gold><bold>Top balances</bold></gold>"
+  baltop-line: "<gray><rank>. <white><player></white> <dark_gray>—</dark_gray> <gold><amount></gold>"
+  baltop-empty: "<gray>No balances recorded yet."
+  baltop-more: "<gray>Daily, weekly and monthly boards: <white>/leaderboard"
+  eco-usage: "<red>Usage: /economy <give|take|set> <player> <amount>"
+  eco-invalid-amount: "<red>Invalid amount (positive, max 2 decimals; set allows 0)."
+  eco-insufficient: "<red>That player doesn't have that much to take."
+  eco-done: "<green><action> <gold><amount></gold> for <white><player></white>. New balance: <gold><balance></gold>"
+  # welcome module (join/leave lines are sent un-prefixed, they are broadcasts not replies)
+  join-message: "<dark_gray>[<green>+</green>]</dark_gray> <prefix><white><player></white>"
+  quit-message: "<dark_gray>[<red>-</red>]</dark_gray> <prefix><gray><player></gray>"
+  first-join-broadcast: "<dark_gray>[<gold>★</gold>]</dark_gray> <white><player></white> <gold>joined Hyzen SMP for the first time. Welcome!</gold>"
+  rules-empty: "<red>No rules are configured yet."
+  # messaging module
+  msg-not-accepting: "<red><white><player></white> is not accepting private messages."
+  msg-usage: "<red>Usage: /msg <player> <message>"
+  msg-self: "<red>You can't message yourself."
+  reply-usage: "<red>Usage: /r <message>"
+  reply-nobody: "<red>Nobody to reply to."
+  # staff module
+  vanish-on: "<green>You are vanished. Players can't see you."
+  vanish-off: "<yellow>You are visible again."
+  vanish-join: "<gray>You joined vanished. Nobody was told."
+  vanish-in-staffmode: "<red>You are in staff mode. Use <white>/staffmode</white> to leave it."
+  vanish-in-combat: "<red>You can't vanish while in combat."
+  vanish-actionbar: "<gray>You are vanished"
+  staffmode-on: "<green>Staff mode on: vanished, flying allowed, no damage."
+  staffmode-off: "<yellow>Staff mode off. Everything is back as it was."
+  staffmode-in-combat: "<red>You can't enter staff mode while in combat."
+  staffmode-actionbar: "<aqua>Staff mode <dark_gray>·</dark_gray> <gray>vanished"
+  staffchat-usage: "<red>Usage: /staffchat <message>"
+  staffchat-toggle-on: "<green>Everything you type now goes to staff chat. <gray>/sc again to stop."
+  staffchat-toggle-off: "<yellow>Your chat goes to public chat again."
+  staffchat-toggle-reminder: "<yellow>Staff chat toggle is on, so what you type goes to staff. <gray>/sc to turn it off."
+  staffchat-demoted: "<yellow>You are no longer staff, so your staff chat toggle is off. What you type now goes to public chat."
+  staffchat-demoted-held: "<yellow>You are no longer staff, so that message was not sent. Your chat goes to public chat now."
+  vanish-container-closed: "<yellow>Someone opened that container, so your quiet view closed. Your changes were kept."
+  # monitor module
+  perf-header: "<gold>Server performance"
+  perf-tps: "<gray>TPS <tps-now> now, <tps-1m> 1m, <tps-5m> 5m, <tps-15m> 15m"
+  perf-mspt: "<gray>MSPT <mspt-avg> avg, <mspt-peak> peak 5s, <mspt-peak-1m> peak 1m"
+  perf-world: "<gray><white><world></white>: <white><chunks></white> chunks, <white><entities></white> entities, <white><players></white> players"
+  perf-totals: "<gray>Total: <white><chunks></white> chunks, <white><entities></white> entities, <white><players></white> online"
+  perf-alert: "<red>[Lag]</red> <white>Ticks take <red><mspt> ms</red> (limit <limit>) for <seconds>s, TPS <tps>.</white> <gray>/perf for more."
+  perf-recovered: "<green>[Lag]</green> <white>Ticks are back to normal: <mspt> ms, TPS <tps>."
+  perf-lagtest-off: "<red>The lag test is off. Turn on modules.monitor.lag-test and /hyzencore reload. Never on the live server."
+  perf-lagtest-usage: "<red>Usage: /perf lagtest <ms> <seconds> (up to <max-mspt> ms and <max-seconds>s), or /perf lagtest stop"
+  perf-lagtest-started: "<yellow>Lag test: every tick held for <white><mspt> ms</white>, for <white><seconds>s</white>. <gray>/perf lagtest stop ends it."
+  perf-lagtest-stopped: "<green>Lag test stopped."
+  perf-lagtest-none: "<gray>No lag test is running."
+  restart-usage: "<red>Usage: /hyzencore broadcast-restart <minutes> [reason] (up to <max> minutes), or /hyzencore broadcast-restart cancel"
+  restart-already: "<red>A restart countdown is already running. <white>/hyzencore broadcast-restart cancel</white> first."
+  restart-none: "<gray>No restart countdown is running."
+  restart-monitor-off: "<red>The monitor module is off, so there is no restart countdown."
+  restart-warning: "<gold>[Restart]</gold> <white>The server restarts in <yellow><time></yellow>."
+  restart-warning-reason: "<gold>[Restart]</gold> <white>The server restarts in <yellow><time></yellow>: <gray><reason>"
+  restart-title: "<gold>Restart in <time>"
+  restart-now: "<gold>[Restart]</gold> <white>Restarting now. Back in a minute or two."
+  restart-cancelled: "<gold>[Restart]</gold> <white>The restart is off. Carry on."
+  # back module
+  # shop module
+  shop-bought: "<green>Bought <white><count></white>x <white><item></white> for <gold><cost></gold>."
+  shop-buy-insufficient: "<red>You need <gold><cost></gold> for that. Balance: <gold><balance></gold>"
+  shop-not-buyable: "<red>That item isn't for sale."
+  shop-sold: "<green>Sold <white><count></white>x <white><item></white> for <gold><total></gold>."
+  shop-not-sellable: "<red>You can't sell <white><item></white> here."
+  shop-sell-none: "<red>You have nothing to sell."
+  shop-inventory-full: "<yellow>Your inventory was full; the extra dropped at your feet."
+  sellall-summary: "<green>Sold <white><count></white> for <gold><total></gold>."
+  sell-usage: "<gray>/sell <dark_gray>|</dark_gray> /sell hand <dark_gray>|</dark_gray> /sellall [item] <dark_gray>|</dark_gray> /worth [item|list] <dark_gray>|</dark_gray> /sellhistory"
+  sell-gui-sold: "<green>Sold <white><count></white> for <gold><total></gold>."
+  sell-gui-nothing: "<red>Nothing in the window can be sold."
+  sell-gui-refused: "<red>You can't sell <white><item></white>, so it went back to your inventory."
+  sell-gui-returned: "<gray>Your unsold items went back to your inventory."
+  worth-item: "<white><item></white> <gray>sells for <gold><each></gold> each, <gold><stack></gold> per stack of <size>."
+  worth-held: "<gray>Your <white><count>x <item></white> <gray>sell for <gold><total></gold>. <gold><each></gold> each, <gold><stack></gold> per stack of <size>."
+  worth-unknown: "<red>There is no item called <white><item></white>."
+  sellhistory-empty: "<yellow>You haven't sold anything yet."
+  sellhistory-unavailable: "<red>Your sale history is unavailable right now."
+  # combat module
+  combat-tagged: "<red>⚔ You are now in combat for <white><seconds></white>s. Don't log out!"
+  combat-actionbar: "<red>⚔ In combat: <white><seconds></white>s"
+  combat-over: "<green>You are no longer in combat."
+  combat-blocked-command: "<red>You can't use that command while in combat."
+  combat-pearl-blocked: "<red>You can't ender pearl while in combat."
+  combat-elytra-blocked: "<red>You can't fly with an elytra while in combat."
+  combat-teleport-blocked: "<red>You can't teleport while in combat."
+  combat-safezone-blocked: "<red>You can't enter a safe zone while in combat."
+  combat-log-broadcast: "<dark_red><white><player></white> logged out in combat and died."
+  # arrival module
+  arrival-protected: "<green>You landed safe. Only another player can hurt you for <white><seconds></white>s."
+  arrival-protection-over: "<yellow>Arrival protection has ended. Watch your step."
+  arrival-protection-ended: "<red>Arrival protection ended, you're in a fight."
+  # economy, shared
+  economy-not-ready: "<red>The economy is still loading. Try again in a moment."
+  economy-unavailable: "<red>The economy is unavailable right now, so nothing was changed."
+  # auction house
+  ah-usage: "<gray>/ah <dark_gray>|</dark_gray> /ah <item> <dark_gray>|</dark_gray> /ah seller <player> <dark_gray>|</dark_gray> /ah sell [price] <dark_gray>|</dark_gray> /ah buy <id> <dark_gray>|</dark_gray> /ah cancel <id> <dark_gray>|</dark_gray> /ah claims <dark_gray>|</dark_gray> /ah claim <id|all> <dark_gray>|</dark_gray> /ah mine <dark_gray>|</dark_gray> /ah history"
+  ah-search-usage: "<red>Usage: /ah search <item or custom name>, or /ah search @player for a seller"
+  ah-search-none: "<yellow>Nobody is selling <white><query></white> right now."
+  ah-seller-usage: "<red>Usage: /ah seller <player>, or /ah @player"
+  ah-seller-none: "<yellow><white><player></white> is not selling anything right now."
+  ah-unavailable: "<red>The auction house is unavailable right now."
+  ah-listed: "<green>Listed as <white>#<id></white> for <gold><price></gold>."
+  ah-cap-reached: "<red>You have too many active listings or unclaimed items."
+  ah-cap-listings: "<red>You already have <white><count></white> of <white><cap></white> listings. Cancel one first."
+  ah-cap-mailbox: "<red>Your mailbox is full (<white><count></white>/<white><cap></white>). Run <white>/ah claim all</white> first."
+  ah-price-bounds: "<red>Price must be between <gold><min></gold> and <gold><max></gold>."
+  ah-price-unreadable: "<red>That is not a price. Try <white>500</white>, <white>2.5k</white> or <white>1m</white>."
+  ah-busy: "<red>Finish your last auction action first."
+  ah-sell-empty-hand: "<red>Hold the item you want to list."
+  ah-sell-blocked-item: "<red><item> cannot be listed on the auction house."
+  ah-sell-blocked-name: "<red>That item's name is not allowed on the auction house."
+  ah-sell-too-big: "<red>That item holds too much to be listed. Split it up first."
+  ah-sell-changed: "<red>That item moved or changed, so nothing was listed."
+  ah-bought: "<green>Bought <white><count></white>x <white><item></white> for <gold><price></gold>."
+  ah-sold: "<green><white><player></white> bought your <white><count></white>x <white><item></white>. <gold><amount></gold> was added to your balance."
+  ah-sold-held: "<green><white><player></white> bought your <white><count></white>x <white><item></white>. <gold><amount></gold> is waiting in <white>/ah claims</white>."
+  ah-sold-away: "<green>While you were away you sold <white><count></white> listing(s) for <gold><amount></gold>."
+  ah-proceeds-paid: "<green><gold><amount></gold> from earlier sales was added to your balance."
+  ah-buy-gone: "<red>That listing is gone. Someone beat you to it, or it expired."
+  ah-buy-own: "<red>That is your own listing. Use <white>/ah cancel <id></white> to pull it."
+  ah-buy-insufficient: "<red>That costs <gold><price></gold> and you have <gold><balance></gold>."
+  ah-buy-in-combat: "<red>You can't buy from the auction house while in combat."
+  ah-buy-no-room: "<red>Make room in your inventory first."
+  ah-cancelled: "<green>Listing <white>#<id></white> pulled. The item is in your mailbox."
+  ah-cancel-missing: "<red>You have no active listing <white>#<id></white>."
+  ah-admin-removed: "<green>Listing <white>#<id></white> pulled. The item went back to the seller."
+  ah-admin-taken: "<green>Listing <white>#<id></white> confiscated. The item is in your mailbox."
+  ah-admin-not-active: "<red>Listing <white>#<id></white> is not active, so there is nothing to pull."
+  ah-mine-empty: "<gray>You have no active listings."
+  ah-mine-header: "<gold>Your listings <gray>(<count>, cap <cap>)"
+  ah-claims-empty: "<gray>Your mailbox is empty."
+  ah-claims-header: "<gold>Mailbox <gray>(<count>)"
+  ah-claim-missing: "<red>That claim is gone or is not yours."
+  ah-claim-item: "<green>Collected <white><count></white>x <white><item></white>."
+  ah-claim-money: "<green>Collected <gold><amount></gold>."
+  ah-claim-partial: "<yellow>Your inventory was full, so the rest went back to your mailbox."
+  ah-claim-damaged: "<red>Claim #<id> is damaged and cannot be collected. Contact staff."
+  ah-claim-failed: "<red>Could not pay that out. Staff have been notified."
+  ah-claim-not-ready: "<red>That is not ready yet. Try again in <white><time></white>."
+  ah-claim-all: "<green>Claimed <white><items></white> item(s) and <gold><money></gold>."
+  ah-announce: "<gold>[AH]</gold> <white><seller></white> <gray>listed</gray> <white><count>x <item></white> <gray>for</gray> <gold><price></gold> <dark_gray>(click to buy)"
+  ah-announce-hover: "<gray>Open the purchase window"
+  ah-mailbox-waiting: "<yellow>You have <white><count></white> thing(s) waiting. <gray>Open <white>/ah mailbox</white>."
+  # buy orders (AH19)
+  order-usage: "<gray>/orders <dark_gray>|</dark_gray> /orders create <item|hand> <amount> <price each> <dark_gray>|</dark_gray> /orders fill <id> [amount] <dark_gray>|</dark_gray> /orders cancel <id> <dark_gray>|</dark_gray> /orders mine <dark_gray>|</dark_gray> /orders list"
+  order-hand-empty: "<red>Hold the item you want, or name it: <white>/orders create diamond 64 100</white>"
+  order-unknown-item: "<red><white><item></white> is not an item."
+  order-needs-hand: "<red>Hold the <white><item></white> you want and use <white>/orders create hand</white>, so its effect or enchantment is part of the order."
+  order-blocked-item: "<red><item> cannot be ordered."
+  order-amount-bounds: "<red>Amount must be a whole number from 1 to <white><max></white>."
+  order-total-too-high: "<red>One order can hold at most <gold><max></gold>."
+  order-insufficient: "<red>That order costs <gold><total></gold> and you have <gold><balance></gold>."
+  order-cap: "<red>You already have <white><cap></white> open orders, the most allowed. Cancel one first."
+  order-created: "<green>Order <white>#<id></white> placed: <white><amount>x <item></white> at <gold><price></gold> each. <gold><total></gold> is held until it fills, expires or you cancel it."
+  order-in-combat: "<red>You can't use buy orders while in combat."
+  order-gone: "<red>That order is closed. It filled, expired or was cancelled."
+  order-own: "<red>That is your own order. Cancel it from <white>/orders mine</white>."
+  order-nothing-to-deliver: "<red>You have no <white><item></white> that fits this order. Worn tools and filled containers don't count."
+  order-changed: "<red>Someone delivered to that order first, so nothing was taken. Try again."
+  order-delivered: "<green>Delivered <white><amount>x <item></white> to <white><player></white>'s order. <gold><paid></gold> was added to your balance."
+  order-received: "<green><white><player></white> delivered <white><amount>x <item></white> to your order <white>#<id></white>. Collect it from <white>/ah mailbox</white>."
+  order-complete: "<green>Your order <white>#<id></white> for <white><item></white> is complete."
+  order-cancelled: "<green>Order <white>#<id></white> cancelled. <gold><amount></gold> was refunded."
+  order-cancel-missing: "<red>You have no open order <white>#<id></white>."
+  order-expired: "<yellow>Your order <white>#<id></white> for <white><item></white> expired. <gold><amount></gold> was refunded."
+  order-list-empty: "<gray>Nobody has an open buy order right now."
+  order-list-header: "<gold>Buy orders <gray>(best paying first)"
+  order-mine-empty: "<gray>You have no buy orders."
+  order-mine-header: "<gold>Your buy orders <gray>(<count> of <cap> open)"
+  # moderation module
+  ban-usage: "<red>Usage: /ban <player> <reason> <duration|blacklist> <gray>(30m, 12h, 7d, 2w, 1d12h)"
+  ban-no-reason: "<red>Give a reason before the duration. Players see it when they try to join."
+  ban-bad-duration: "<red>'<white><input></white>' is not a duration. Use 30m, 12h, 7d, 2w, 1d12h or blacklist."
+  ban-too-long: "<red>That is longer than <white><max></white>. Use blacklist for a permanent ban."
+  ban-no-blacklist: "<red>You can't blacklist. Give a duration instead."
+  ban-reason-too-long: "<red>Keep the reason under <white><max></white> characters."
+  ban-self: "<red>You can't ban yourself."
+  ban-blacklisted: "<red><white><player></white> is blacklisted. Only an admin can change that."
+  ban-unknown-player: "<red>No player named '<white><player></white>' has joined before."
+  ban-unavailable: "<red>Bans are unavailable right now."
+  ban-failed: "<red>Could not save that. Nothing changed."
+  ban-permanent: "permanent"
+  ban-done: "<green>Banned <white><player></white>. Length: <white><time></white>."
+  ban-replaced: "<gray>This replaces <white><player></white>'s earlier ban."
+  ban-staff-broadcast: "<red>[Ban]</red> <white><staff></white> <gray>banned</gray> <white><player></white> <gray>(<white><time></white>):</gray> <white><reason></white>"
+  ban-screen: "<red><bold>You are banned from Hyzen SMP</bold></red><newline><newline><gray>Reason: <white><reason></white><newline><gray>Time left: <white><time></white><newline><newline><gray><appeal>"
+  unban-usage: "<red>Usage: /unban <player> [reason]"
+  unban-not-banned: "<red><white><player></white> is not banned."
+  unban-needs-permanent: "<red><white><player></white> is blacklisted. Only an admin can lift that."
+  unban-done: "<green>Unbanned <white><player></white>."
+  unban-staff-broadcast: "<green>[Ban]</green> <white><staff></white> <gray>unbanned</gray> <white><player></white>"
+  rollback-usage: "<red>Usage: /banrollback <staff|console> [confirm]"
+  rollback-none: "<yellow><white><staff></white> has no active bans to lift."
+  rollback-confirm: "<yellow><white><staff></white> has <white><count></white> active ban(s). Run <white>/banrollback <staff> confirm</white> to lift them all."
+  rollback-done: "<green>Lifted <white><count></white> ban(s) issued by <white><staff></white>: <gray><players>"
+  rollback-staff-broadcast: "<green>[Ban]</green> <white><by></white> <gray>rolled back</gray> <white><count></white> <gray>ban(s) by</gray> <white><staff></white>"
+  banhistory-usage: "<red>Usage: /banhistory <player>"
+  banhistory-empty: "<gray><white><player></white> has never been banned."
+  banhistory-header: "<gold>Bans for <white><player></white> <gray>(<count>, newest first, times in UTC)"
+  banhistory-line: "<dark_gray>#<id></dark_gray> <gray><date></gray> <white><time></white> <gray>by <white><staff></white>: <white><reason></white> <dark_gray>[</dark_gray><status><dark_gray>]"
+  banhistory-more: "<gray>...and <white><count></white> older."
+  banhistory-active: "<red>active, <time> left"
+  banhistory-active-permanent: "<dark_red>active"
+  banhistory-expired: "<gray>expired"
+  banhistory-unbanned: "<green>unbanned by <by>"
+  banhistory-rolledback: "<green>rolled back by <by>"
+  banhistory-replaced: "<gray>replaced"
+  # chatfilter module
+  filter-blocked: "<red>Please keep chat clean. That message was not sent."
+  filter-blocked-listing: "<red>That item's name breaks the chat rules, so it can't be listed. Rename it in an anvil first."
+  filter-blocked-sign: "<red>That sign breaks the chat rules, so it was not written."
+  filter-warning: "<yellow>Warning <white><count></white>/<white><max></white>. At <white><max></white> you are muted for <white><time></white>."
+  filter-auto-muted: "<red>That was warning <white><count></white>/<white><max></white>, so you are muted for <white><time></white>."
+  muted: "<red>You are muted for another <white><time></white>. <gray>Reason: <white><reason></white>"
+  muted-listing: "<red>You are muted for another <white><time></white>, so you can't list named items. Unnamed items are fine."
+  mute-usage: "<red>Usage: /mute <player> <reason> <duration> <gray>(10m, 1h, 1d, 7d, 1d12h)"
+  mute-no-reason: "<red>Give a reason before the duration. The player sees it when they try to talk."
+  mute-bad-duration: "<red>'<white><input></white>' is not a duration. Use 10m, 1h, 1d, 7d or 1d12h."
+  mute-too-long: "<red>That is longer than <white><max></white>. Use /ban for longer."
+  mute-reason-too-long: "<red>Keep the reason under <white><max></white> characters."
+  mute-self: "<red>You can't mute yourself."
+  mute-unknown-player: "<red>No player named '<white><player></white>' has joined before."
+  mute-unavailable: "<red>Mutes are unavailable right now."
+  mute-failed: "<red>Could not save that. Nothing changed."
+  mute-done: "<green>Muted <white><player></white> for <white><time></white>."
+  mute-replaced: "<gray>This replaces <white><player></white>'s earlier mute."
+  mute-notify: "<red>You have been muted for <white><time></white>. <gray>Reason: <white><reason></white>"
+  mute-staff-broadcast: "<red>[Mute]</red> <white><staff></white> <gray>muted</gray> <white><player></white> <gray>(<white><time></white>):</gray> <white><reason></white>"
+  mute-auto-staff-broadcast: "<red>[Mute]</red> <white><player></white> <gray>was muted automatically for <white><time></white> after <white><count></white> chat filter warnings (last: <white><word></white>).</gray>"
+  unmute-usage: "<red>Usage: /unmute <player> [reason]"
+  unmute-not-muted: "<red><white><player></white> is not muted."
+  unmute-done: "<green>Unmuted <white><player></white>."
+  unmute-notify: "<green>You can chat again."
+  unmute-staff-broadcast: "<green>[Mute]</green> <white><staff></white> <gray>unmuted</gray> <white><player></white>"
+  warnings-usage: "<red>Usage: /warnings <player>"
+  warnings-none: "<gray><white><player></white> has no chat warnings or mutes."
+  warnings-header: "<gold>Chat warnings for <white><player></white> <gray>(<white><live></white>/<white><max></white> live, each lasts <white><decay></white>; <count> in total, newest first, times in UTC)"
+  warnings-line: "<dark_gray>#<id></dark_gray> <gray><date></gray> <white><source></white> <gray>'<white><word></white>':</gray> <white><message></white> <dark_gray>[</dark_gray><status><dark_gray>]"
+  warnings-more: "<gray>...and <white><count></white> older."
+  warnings-live: "<yellow>live"
+  warnings-decayed: "<gray>decayed"
+  warnings-used: "<red>led to mute #<id>"
+  warnings-mutes-header: "<gold>Mutes <gray>(<count>, newest first)"
+  warnings-mute-line: "<dark_gray>#<id></dark_gray> <gray><date></gray> <white><time></white> <gray>by <white><staff></white>: <white><reason></white> <dark_gray>[</dark_gray><status><dark_gray>]"
+  mute-status-active: "<red>active, <time> left"
+  mute-status-expired: "<gray>expired"
+  mute-status-unmuted: "<green>unmuted by <by>"
+  mute-status-replaced: "<gray>replaced"
+  # anticheat module (the alert line is sent un-prefixed, like Grim's own)
+  anticheat-alert: "<aqua>Hyzen</aqua> <dark_gray>»</dark_gray> <white><player></white> <aqua>failed</aqua> <white><check></white> <white>(x<red><count></red>)</white> <gray><detail>"
+  sus-usage: "<red>Usage: /sus [player] or /sus clear <player>"
+  sus-empty: "<gray>Nobody has been flagged."
+  sus-unknown: "<red>No flags on record for <white><player></white>."
+  sus-line: "<white><player></white> <dark_gray>(<status>)</dark_gray> <gray>flags: <white><count></white>, last <white><ago></white>: <white><checks></white>"
+  sus-cleared: "<green>Cleared <white><player></white>'s anti-cheat record."
+  sus-offline: "<red><white><player></white> is offline."
+  sus-teleported: "<green>Teleported to <white><player></white>."
+  totempop-usage: "<red>Usage: /totempop <player>"
+  totempop-no-totem: "<red><white><player></white> is not holding a totem."
+  totempop-gamemode: "<red><white><player></white> is in creative or spectator."
+  totempop-unavailable: "<red><white><player></white> can't be tested right now."
+  totempop-busy: "<red><white><player></white> is already being tested."
+  totempop-blocked: "<red>Something blocked the hit on <white><player></white>, so no totem popped. They were not hurt."
+  totempop-offhand-kept: "<yellow>Popped <white><player></white>'s main-hand totem, but their offhand still holds one, so there is nothing to time. Totem given back."
+  totempop-started: "<gray>Popped <white><player></white>'s totem. Timing the re-equip for <white><seconds></white>s, then they get it back."
+  totempop-result: "<white><player></white> <gray>re-equipped a totem in <white><ticks></white> tick(s), <white><ms></white> ms <gray>(ping <white><ping></white> ms, <white><method></white>)."
+  totempop-flagged: "<red>That is under the <white><threshold></white> ms limit, so it was flagged."
+  totempop-human: "<green>That is slower than <white><threshold></white> ms, within human range."
+  totempop-none: "<white><player></white> <gray>did not re-equip a totem within <white><seconds></white>s. Totem given back."
+  totempop-left: "<yellow><white><player></white> left during the test. Their totem was given back."
+  totempop-saved: "<yellow><white><player></white> took a lethal hit during the test. The totem it was holding for them saved them."
+  # leaderboards module (the winners lines go to everyone online when a period ends)
+  leaderboard-usage: "<red>Usage: /leaderboard [money|kills|mobkills|playtime] [daily|weekly|monthly|alltime]"
+  leaderboard-admin-usage: "<red>Usage: /leaderboard reset <daily|weekly|monthly>, /leaderboard refresh, or /leaderboard inspect <player>"
+  leaderboard-header: "<gold><bold>Top <category> <period></bold></gold>"
+  leaderboard-line: "<gray><rank>. <white><player></white> <gold><value>"
+  leaderboard-empty: "<gray>Nobody has placed yet."
+  leaderboard-busy: "<yellow>Leaderboards are updating. Try again in a moment."
+  leaderboard-failed: "<red>Could not update the leaderboards. Check the console."
+  leaderboard-refreshed: "<green>Leaderboards updated."
+  leaderboard-reset-done: "<green>Reset the <white><period></white> leaderboards."
+  leaderboard-winners-header: "<gold><bold><period> leaderboard results</bold></gold>"
+  leaderboard-winners-line: "<gray><category>: <white><winners>"
+  leaderboard-inspect-header: "<gold>Leaderboards for <white><player></white>"
+  leaderboard-inspect-line: "<gray><category>: <white><values>"
+  leaderboard-inspect-hidden: "<yellow><white><player></white> is hidden from leaderboards."
+  leaderboard-unknown-player: "<red>No player called <white><player></white> has joined."
+  # protection module
+  protection-banned-item: "<red>That item is banned on this server."
+  protection-entity-cap: "<red>This chunk already has <white><limit></white> <kind>. Remove some first."
+  protection-ground-warning: "<yellow>Too many items on the ground here. Extra items will be cleared in <white><seconds></white>s."
+  protection-ground-cleared: "<gray>Cleared <white><count></white> extra items from the ground here."
+  protection-ground-staff: "<gold>[Lag]</gold> <white><count></white> <gray>items on the ground at</gray> <white><where></white><gray>, clearing extras."
+  # rewards module
+  rewards-loading: "<yellow>Your rewards are still loading. Try again in a moment."
+  rewards-unavailable: "<red>Rewards are unavailable right now, so nothing was claimed."
+  rewards-no-room: "<red>Make room first: that reward needs <white><slots></white> free inventory slot(s)."
+  rewards-waiting: "<yellow>Your <white><what></white> is waiting. Make room in your inventory and it will arrive."
+  rewards-kit-given: "<green>Starter kit, in your inventory (press E): <white><items></white>"
+  rewards-goal-first: "<gold>First goal:</gold> <white><goal></white> <gray>Reward: <white><reward></white>"
+  rewards-goal-next: "<gold>Next goal:</gold> <white><goal></white> <gray>Reward: <white><reward></white>"
+  rewards-goal-done: "<green>Goal done:</green> <white><goal></white> <gray>You got <white><reward></white>."
+  rewards-goals-finished: "<green>That was the last starter goal. <gray>Come back each day for <white>/daily</white>."
+  rewards-daily-off: "<red>There is no daily reward right now."
+  rewards-daily-ready: "<gold>Your daily reward is ready.</gold> <click:run_command:/daily><white>[/daily]</white></click> <gray>Day <white><day></white> of your streak."
+  rewards-daily-claimed: "<green>Daily reward claimed, day <white><day></white> of your streak: <white><reward></white>."
+  rewards-daily-next: "<gray>Next one in <white><time></white>: <white><reward></white>. Miss a day and the streak starts over."
+  rewards-daily-already: "<yellow>You already claimed today's reward. Next one in <white><time></white>."
+  rewards-daily-reset: "<yellow>You missed a day, so your streak started over."
+  rewards-playtime: "<green><white><time></white> played! You got <white><reward></white>."
+  rewards-sale-bonus: "<green>New player bonus: <gold>+<bonus></gold> for earning <gold><earned></gold> from /sell."
+  rewards-info-usage: "<red>Usage: /daily info <player>"
+  rewards-info-unknown: "<red>No player named '<white><player></white>' has joined before."
+  rewards-info: "<white><player></white><gray>: streak <white><streak></white> (best <white><best></white>), last daily <white><last></white>, sold <gold><sold></gold>. Recent: <white><recent></white>"
+  # coins module (Hyzen Coins)
+  coins-unavailable: "<red>Hyzen Coins are unavailable right now, so nothing changed."
+  coins-loading: "<yellow>Hyzen Coins are still loading. Try again in a moment."
+  coins-usage: "<red>Usage: /hc [player|top]"
+  coins-admin-usage: "<red>Usage: /hc give|take|set <player> <amount>, or /hc check <player>"
+  coins-unknown-player: "<red>No player named '<white><player></white>' has joined before."
+  coins-invalid-amount: "<red>The amount must be a whole number of coins (give and take need at least 1)."
+  coins-balance-self: "<gray>You have <aqua><amount></aqua>."
+  coins-balance-other: "<white><player></white> <gray>has <aqua><amount></aqua>."
+  coins-top-header: "<aqua><bold>Top Hyzen Coins</bold></aqua>"
+  coins-top-line: "<gray><rank>. <white><player></white> <aqua><amount>"
+  coins-top-empty: "<gray>Nobody has any Hyzen Coins yet."
+  coins-admin-done: "<green>Done: <action> <aqua><amount></aqua> for <white><player></white>. They now have <aqua><balance></aqua>."
+  coins-admin-insufficient: "<red><white><player></white> only has <aqua><balance></aqua>, so nothing was taken."
+  coins-earned: "<aqua>+<amount></aqua> <gray>(<tier> rate). You have <aqua><balance></aqua>."
+  coins-rate: "<gray>Earning at the <white><tier></white> rate <dark_gray>(1 every <every>)</dark_gray><gray>, next coin in about <white><next></white>."
+  coins-rate-loading: "<gray>Your coin timer is still loading."
+  coins-rate-vanished: "<gray>Not earning coins while vanished."
+  coins-rate-shared: "<gray>Not earning: another account on your connection is already earning coins."
+  coins-tier-none: "not earning"
+  coins-tier-afk: "AFK"
+  coins-tier-moving: "moving"
+  coins-tier-blocks: "mining/building"
+  coins-tier-fighting: "fighting"
+  coins-check-usage: "<red>Usage: /hc check <player>"
+  coins-check-offline: "<red><white><player></white> is not online."
+  coins-check: "<white><player></white><gray>: <aqua><amount></aqua>, next coin <white><progress></white> done. Window: <white><signals>"
+  coins-shop-empty: "<gray>The coin shop has nothing for sale right now."
+  coins-shop-changed: "<yellow>That item changed since you opened the shop, so nothing was bought. Have another look."
+  coins-shop-no-room: "<red>Make room first: that needs <white><slots></white> free inventory slot(s). Nothing was bought."
+  coins-shop-insufficient: "<red>That costs <aqua><cost></aqua> and you have <aqua><balance></aqua>. <gray>Coins come from playing; /hc shows your rate."
+  coins-shop-limit: "<red>You can buy <white><item></white> <white><limit></white> time(s)<per>, and you already have."
+  coins-shop-sold-out: "<red><white><item></white> is sold out<per>. Check back later."
+  coins-shop-bought: "<green>Bought <white><item></white> for <aqua><cost></aqua>. You have <aqua><balance></aqua> left."
+  # bounty module
+  bounty-unavailable: "<red>Bounties are unavailable right now, so nothing changed."
+  bounty-usage: "<red>Usage: /bounty, /bounty <player>, or /bounty <player> <amount>"
+  bounty-admin-usage: "<red>Usage: /bounty admin remove <player>"
+  bounty-unknown-player: "<red>No player named '<white><player></white>' has joined before."
+  bounty-self: "<red>You can't put a bounty on yourself."
+  bounty-invalid-amount: "<red>Enter a valid amount (positive, max 2 decimals)."
+  bounty-too-small: "<red>The smallest bounty is <gold><min></gold>."
+  bounty-insufficient: "<red>That costs <gold><cost></gold> and you have <gold><balance></gold>."
+  bounty-placed: "<green>You put <gold><amount></gold> on <white><player></white>'s head. Their bounty is now <gold><pot></gold>."
+  bounty-placed-fee: "<green>You put <gold><amount></gold> on <white><player></white>'s head, plus a <gold><fee></gold> fee. Their bounty is now <gold><pot></gold>."
+  bounty-placed-on-you: "<red><white><player></white> put <gold><amount></gold> on your head. Your bounty is now <gold><pot></gold>."
+  bounty-on: "<white><player></white> <gray>has a bounty of <gold><amount></gold> <gray>from <white><placers></white> player(s)."
+  bounty-none-on: "<white><player></white> <gray>has no bounty."
+  bounty-claimed: "<gold><bold>Bounty!</bold></gold> <white><killer></white> <gray>killed <white><target></white> <gray>and took their <gold><amount></gold> bounty."
+  bounty-claim-same-ip: "<red>The bounty on <white><target></white> stays up: your account shares a connection with theirs."
+  bounty-claim-unchecked: "<yellow>The bounty on <white><target></white> could not be paid right now and stays up."
+  bounty-removed: "<green>Removed <white><count></white> bounty placement(s) on <white><player></white> and refunded <gold><amount></gold> to the placers."
+  # friends, party and clans modules
+  friend-unavailable: "<red>Friends are unavailable right now, so nothing changed."
+  friend-usage: "<red>Usage: /friend, /friend list, or /friend add|remove|accept|deny <player>"
+  friend-unknown-player: "<red>No player named '<white><player></white>' has joined before."
+  friend-self: "<red>You can't add yourself as a friend."
+  friend-request-sent: "<green>Friend request sent to <white><player></white>."
+  friend-request-received: "<white><player></white> <gray>wants to be your friend.</gray> <accept><green>[Accept]</green></accept> <deny><red>[Deny]</red></deny>"
+  friend-requests-waiting: "<yellow>You have <white><count></white> friend request(s) waiting.</yellow> <click:run_command:/friends><white>[/friends]</white></click>"
+  friend-added: "<green>You and <white><player></white> are now friends."
+  friend-already: "<yellow>You and <white><player></white> are already friends."
+  friend-already-sent: "<yellow>You already sent <white><player></white> a friend request."
+  friend-full: "<red>You have the most friends you can have (<white><max></white>). Remove one first."
+  friend-other-full: "<red><white><player></white> has the most friends they can have."
+  friend-too-many-requests: "<red>You have <white><max></white> friend requests waiting already. Wait for answers or take one back with /friend remove."
+  friend-no-request: "<red>No friend request from '<white><player></white>'."
+  friend-denied: "<gray>You turned down <white><player></white>'s friend request."
+  friend-removed: "<gray>You and <white><player></white> are no longer friends."
+  friend-request-cancelled: "<gray>Your friend request to <white><player></white> was taken back."
+  friend-not-friends: "<red>'<white><player></white>' is not on your friends list."
+  friend-list: "<gray>Friends (<white><count></white>/<white><max></white>): <green>Online:</green> <white><online></white> <dark_gray>|</dark_gray> <gray>Offline:</gray> <white><offline></white>"
+  friend-list-empty: "<gray>No friends yet. Add one with <white>/friend add <player></white>."
+  friend-joined: "<green>Friend</green> <white><player></white> <gray>joined."
+  friend-left: "<gray>Friend <white><player></white> left."
+  party-usage: "<red>Usage: /party, /party invite|kick <player>, /party accept [player], /party leave, /party chat [message]"
+  party-none: "<red>You are not in a party. Start one with <white>/party invite <player></white>."
+  party-info: "<light_purple>Party</light_purple> <gray>(<white><count></white>/<white><max></white>), led by <white><leader></white>: <white><members></white>"
+  party-self: "<red>You can't invite yourself."
+  party-not-leader: "<red>Only the party leader can do that."
+  party-already-member: "<yellow><white><player></white> is already in your party."
+  party-target-in-party: "<red><white><player></white> is already in a party."
+  party-full: "<red>The party is full (<white><max></white> players)."
+  party-invite-sent: "<green>Party invite sent to <white><player></white>. <gray>(<white><seconds></white>s)"
+  party-invite-received: "<white><player></white> <gray>invited you to their party.</gray> <accept><green>[Accept]</green></accept> <gray>(<white><seconds></white>s)"
+  party-invite-pending: "<yellow><white><player></white> already has your party invite."
+  party-already-in: "<red>You are already in a party. Leave it first with <white>/party leave</white>."
+  party-no-invite: "<red>You have no party invite waiting."
+  party-joined: "<light_purple>Party</light_purple> <white><player></white> <gray>joined the party."
+  party-left: "<gray>You left the party."
+  party-member-left: "<light_purple>Party</light_purple> <white><player></white> <gray>left the party."
+  party-kicked: "<red>You were removed from the party."
+  party-member-kicked: "<light_purple>Party</light_purple> <white><player></white> <gray>was removed from the party."
+  party-kick-done: "<gray>Removed <white><player></white> from the party."
+  party-not-member: "<red>'<white><player></white>' is not in your party."
+  party-new-leader: "<light_purple>Party</light_purple> <white><player></white> <gray>now leads the party."
+  party-disbanded: "<gray>The party has ended."
+  party-chat-on: "<light_purple>Your chat now goes to your party.</light_purple> <gray>/party chat again to switch back."
+  party-chat-off: "<gray>Your chat is public again."
+  clan-unavailable: "<red>Clans are unavailable right now, so nothing changed."
+  clan-usage: "<red>Usage: /clan create <name> <tag>, /clan invite|kick <player>, /clan accept [clan], /clan leave, /clan disband, /clan chat [message], /clan info [clan]"
+  clan-admin-usage: "<red>Usage: /clan admin disband <clan>"
+  clan-none: "<red>You are not in a clan."
+  clan-none-help: "<gray>You are not in a clan. Make one with <white>/clan create <name> <tag></white> or accept an invite."
+  clan-invalid-name: "<red>Clan names are 3 to 16 letters, numbers or underscores."
+  clan-invalid-tag: "<red>Clan tags are 2 to 5 letters."
+  clan-reserved: "<red>That name or tag is reserved. Pick another."
+  clan-already-in: "<red>You are already in a clan. Leave it first with <white>/clan leave</white>."
+  clan-name-taken: "<red>A clan called <white><clan></white> already exists."
+  clan-tag-taken: "<red>The tag <white><tag></white> is already taken."
+  clan-insufficient: "<red>Making a clan costs <gold><cost></gold>."
+  clan-created: "<green>Clan <white><clan></white> made. Your tag <white>[<tag>]</white> now shows before your name in chat. Invite players with <white>/clan invite <player></white>."
+  clan-not-owner: "<red>Only the clan owner can do that."
+  clan-self: "<red>You can't invite yourself."
+  clan-target-in-clan: "<red><white><player></white> is already in a clan."
+  clan-full: "<red>The clan is full (<white><max></white> members)."
+  clan-invite-sent: "<green>Clan invite sent to <white><player></white>. <gray>(<white><seconds></white>s)"
+  clan-invite-received: "<white><player></white> <gray>invited you to the clan <white><clan></white> [<tag>].</gray> <accept><green>[Accept]</green></accept> <gray>(<white><seconds></white>s)"
+  clan-invite-pending: "<yellow><white><player></white> already has your clan invite."
+  clan-no-invite: "<red>You have no clan invite waiting."
+  clan-joined: "<aqua>Clan</aqua> <white><player></white> <gray>joined <white><clan></white>."
+  clan-owner-cannot-leave: "<red>The owner can't leave. Disband the clan with <white>/clan disband</white> instead."
+  clan-left: "<gray>You left the clan <white><clan></white>."
+  clan-member-left: "<aqua>Clan</aqua> <white><player></white> <gray>left the clan."
+  clan-kicked: "<red>You were removed from the clan <white><clan></white>."
+  clan-member-kicked: "<aqua>Clan</aqua> <white><player></white> <gray>was removed from the clan."
+  clan-not-member: "<red>'<white><player></white>' is not in your clan."
+  clan-disband-confirm: "<yellow>This ends <white><clan></white> for every member and cannot be undone.</yellow> <confirm><red>[Disband]</red></confirm> <gray>or type <white>/clan disband confirm</white>"
+  clan-disbanded: "<gray>The clan <white><clan></white> was disbanded."
+  clan-unknown: "<red>No clan called '<white><clan></white>'."
+  clan-info: "<aqua>Clan <white><clan></white> [<tag>]</aqua> <gray>owner <white><owner></white>, <white><count></white>/<white><max></white> members: <white><members></white>"
+  clan-chat-on: "<aqua>Your chat now goes to your clan.</aqua> <gray>/clan chat again to switch back."
+  clan-chat-off: "<gray>Your chat is public again."
+  # crates module
+  crates-unavailable: "<red>Crates are unavailable right now, so nothing changed."
+  crates-usage: "<red>Usage: /crates"
+  crates-admin-usage: "<red>Usage: /crates, or /crates give <player> <keys> [ref]"
+  crates-give-usage: "<red>Usage: /crates give <player or UUID> <keys> [ref] (ref up to 100 characters)"
+  crates-give-invalid: "<red>Give between 1 and <max> keys."
+  crates-unknown-player: "<red>No player named '<white><player></white>' has joined before."
+  crates-given: "<green>Gave <white><player></white> <white><keys></white> free crate key(s)."
+  crates-give-replayed: "<yellow>Grant <white><ref></white> was already given, so no keys were added."
+  crates-received: "<green>You got <white><keys></white> free crate key(s). Open them with <white>/crates</white>."
+  crates-empty: "<red>The crate has nothing in it right now."
+  crates-busy: "<red>Wait for your last crate action to finish."
+  crates-bought: "<green>Bought <white><keys></white> key(s) for <gold><cost></gold>. You have <white><total></white> now."
+  crates-insufficient: "<red>That costs <gold><cost></gold> and you have <gold><balance></gold>."
+  crates-no-keys: "<red>You have no keys. Buy one in <white>/crates</white> for <gold><price></gold>."
+  crates-complete: "<green>You own every cosmetic in the crate already, so nothing was spent."
+  crates-complete-returned: "<green>You own every cosmetic now, so your <white><keys></white> unopened bought key(s) were refunded: <gold><amount></gold>."
+  crates-won: "<gold>You got <white><cosmetic></white>!</gold> <gray>A <tier> <kind>. Wear it with <white>/cosmetics</white>."
+  crates-duplicate: "<yellow>You already had <white><cosmetic></white>, so <gold><refund></gold> went back to you."
+  crates-duplicate-free: "<yellow>You already had <white><cosmetic></white>. Free keys give nothing back."
+  crates-announce: "<gold><bold>Crate!</bold></gold> <white><player></white> <gray>got the <tier> <white><cosmetic></white>."
+  cosmetics-locked: "<red>You don't own <white><cosmetic></white> yet. Open keys in <white>/crates</white>."
+  cosmetics-equipped: "<green>You are wearing <white><cosmetic></white>."
+  cosmetics-removed: "<gray>You took off <white><cosmetic></white>."
+  cosmetics-tag-off: "<gray>Your chat tag is off."
+  cosmetics-trail-off: "<gray>Your trail is off."
+
+# World generators HyzenCore provides to Bukkit at world creation time.
+# Not a module: a chunk generator has no enable/disable lifecycle, the server asks for it by name.
+#   /mv create <name> normal --generator HyzenCore:void
+world-generators:
+  void:
+    # Biome reported everywhere in a void world. `the_void` has no mobs and no features;
+    # `plains` gives the normal sky and foliage tint if the void look is too stark.
+    biome: the_void
+    spawn-y: 64
+
+# Keyed on the plugin.yml command name, NOT the alias, so /w and /whisper both follow `msg`. 0 disables.
+command-cooldowns:
+  enabled: true
+  default-seconds: 5
+  overrides:
+    msg: 0
+    reply: 0
+    tpaccept: 0
+    tpdeny: 0
+    tptoggle: 0
+    balance: 0
+    homes: 0
+    rules: 0
+    hyzencore: 0
+    economy: 0
+    sell: 1
+    sellall: 1
+    vanish: 0
+    staffchat: 0
+    staffmode: 0
+    perf: 0
+    ban: 0
+    unban: 0
+    banhistory: 0
+    banrollback: 0
+    mute: 0
+    unmute: 0
+    warnings: 0
+    worth: 0
+    sellhistory: 2
+    sus: 0
+    totempop: 0
+    leaderboard: 0
+    daily: 1
+    hc: 0
+    hcshop: 1
+    bounty: 1
+    friend: 1
+    party: 0
+    clan: 0
+    crates: 1
+    cosmetics: 1
+
+# Each gameplay feature is an independently toggleable module.
+# Modules are added as they are built; a missing entry defaults to enabled.
+modules:
+  homes:
+    enabled: true
+    # Home limit for players without a hyzen.homes.<n> permission.
+    default-limit: 1
+    blocked-worlds: []
+  tpa:
+    enabled: true
+    # How long a teleport request stays valid.
+    expiry-seconds: 60
+  chat:
+    enabled: true
+    # <name> is the player's name in their rank colour (LuckPerms meta name-format, set by
+    # server/setup-permissions.sh); <message> is their plain message. <prefix>/<suffix> still work.
+    # <clan> is the clan tag (modules.clans.chat-tag), empty for a player in no clan.
+    # <cosmetic> is the chat tag the player wears from /cosmetics, empty if none.
+    format: "<clan><cosmetic><name> <dark_gray>»</dark_gray> <white><message></white>"
+  economy:
+    enabled: true
+    starting-balance: 500
+    currency-symbol: "$"
+    currency-name-singular: "coin"
+    currency-name-plural: "coins"
+  combat:
+    enabled: true
+    tag-duration-seconds: 15
+    punish-combat-log: true
+    broadcast-combat-log: true
+    block-elytra: true
+    # Stopping a glide mid-air would otherwise make any hit landed on a flyer a kill, so the next
+    # landing is free. Expires, so the grace cannot be banked.
+    elytra-landing-grace-seconds: 15
+    # Stops a tagged player fleeing into a PvP-denied region. Needs WorldGuard; without it the
+    # module warns once and runs on.
+    block-safezone-entry: true
+    # Commands refused while combat-tagged (root word, no slash). Covers external ones like /rtp.
+    blocked-commands: [home, tpa, tpahere, rtp, jrtp, randomtp, wild, warp, back, justrtp]
+  arrival:
+    enabled: true
+    # Protection for the moment a random teleport drops you somewhere you have never seen. Hooks
+    # JustRTP's arrival event, so it covers /rtp, the RTP GUI, first join and the respawn scatter.
+    # Without JustRTP the module warns once at boot and does nothing. Deliberately NOT applied to
+    # /home or /tpa: those are places the player already knows are safe, and protecting an
+    # arrival there would let someone drop into a fight untouchable.
+    duration-seconds: 10
+    # Blocks every damage source EXCEPT another player's hit. A player's hit is never cancelled at
+    # any priority, because the combat tag is applied from that same event and cancelling it would
+    # leave both fighters untagged and free to /rtp out of the fight.
+    #
+    # Ends the moment a player is involved either way. Without it you could fight from inside lava.
+    # Moving does NOT end it: players walk the instant they land, so that would make it zero seconds.
+    end-on-pvp: true
+    # Puts the fire out rather than only ignoring the ticks, so expiry is not itself the death.
+    extinguish-fire: true
+    # Void is deliberately not blocked: nothing rescues a player from the void, so this would only
+    # postpone the same death while they fall. Dying is fine, the respawn scatter is protected.
+    block-void-damage: false
+    # Extra absorption hearts as an effect level (1 = 2 hearts). Off: everything except a player's
+    # hit is already cancelled, so hearts could only ever apply to PvP, which is a head start.
+    absorption-level: 0
+  # /settings: per-player toggles for TPA, TPAHERE, public chat, payments and /msg.
+  settings:
+    enabled: true
+  messaging:
+    enabled: true
+    # <player> is the other party, <message> is the (plain, un-parsed) body.
+    format-outgoing: "<gray>[<white>me</white> <dark_gray>-></dark_gray> <white><player></white>]</gray> <white><message></white>"
+    format-incoming: "<gray>[<white><player></white> <dark_gray>-></dark_gray> <white>me</white>]</gray> <white><message></white>"
+  auction:
+    enabled: true
+    # Needs storage.type: postgres. On the file backend the module logs a warning and stays off.
+    listing-minutes: 1440
+    min-price: 2.0
+    max-price: 1000000000.0
+    # Cut taken from a sale. 0 means the seller keeps the listed price, which is the launch ruleset.
+    # Frozen per listing at list time, so raising this never changes what an existing listing pays.
+    fee-percent: 0.0
+    # Active listings allowed without a hyzen.auction.listings.<n> permission.
+    default-listing-cap: 20
+    # Unclaimed mailbox rows before new listings are refused. Without this, listing items nobody
+    # buys and never claiming them turns the mailbox into unlimited free storage.
+    mailbox-cap: 100
+    sweep-seconds: 60
+    sweep-batch: 200
+    # How long a claim may sit reserved by a session that died before delivering it.
+    reservation-timeout-minutes: 5
+    # Finished listings and collected item claims keep only their metadata after this many days
+    # (about 1.5 KB of item data each). History and audit still work. 0 keeps everything forever.
+    item-retention-days: 30
+    # Title of the /ah browse GUI (MiniMessage).
+    menu-title: "<dark_gray>Auction House"
+    # Menu height in rows (2-6). The last row is the nav bar, so capacity is (rows-1)*9 per page.
+    menu-rows: 6
+    # GUI pages fetched per query. Higher means fewer queries and staler pages.
+    page-buffer: 3
+    # Title of the anvil that /ah sell opens to take a price (MiniMessage).
+    sell-title: "<dark_gray>Price your item"
+    buy-title: "<dark_gray>Confirm purchase"
+    search-title: "<dark_gray>Search the auction house"
+    mailbox-title: "<dark_gray>Your mailbox"
+    # Seconds a sale's proceeds are held before the seller can collect them. 0 means instant, which
+    # is the launch behaviour. It exists so a staff reversal window is a config change rather than a
+    # migration against a table that by then holds real claims. Only sale proceeds are delayed: a
+    # returned or expired item was never anyone else's to defraud.
+    claim-delay-seconds: 0
+    # Alt-trading guard. Flags a buyer/seller pair that trades with itself too often; it warns
+    # the console and shows in /ah admin suspicious, and never blocks the purchase.
+    alt-guard-window-hours: 6
+    alt-guard-trades: 5
+    alt-guard-value: 250000.0
+    # Never listable, by namespaced key or material name. Checked inside shulkers and bundles too.
+    # A name that is not a material is logged at boot rather than silently blocking nothing.
+    blocked-items:
+      - minecraft:bedrock
+    # An item whose name contains one of these is refused. Plain substring match, lowercased;
+    # beating unicode lookalikes needs normalisation and is AH10.
+    blocked-names: []
+    # AH18: new listings are announced to everyone online, and to Discord when a webhook is set.
+    announce:
+      enabled: true
+      # One announcement per seller per this many seconds; listings in between are not announced.
+      seller-cooldown-seconds: 60
+      # Listings cheaper than this are not announced.
+      min-price: 0
+      # ${VAR} keeps the URL out of the repo. Unset or empty means in-game only.
+      discord-webhook: "${HYZEN_AH_WEBHOOK}"
+    # AH19: buy orders (/orders). The buyer's money is held on the order while it is open.
+    orders:
+      # Open orders per player.
+      max-active: 5
+      # An order still open after this many days expires, and the unfilled part is refunded.
+      duration-days: 7
+      # Ended orders stay in "My orders" this many more days, then are deleted. 0 keeps them forever.
+      keep-days: 7
+      # Most items one order can ask for. Also capped at a full inventory (36 stacks) of the item.
+      max-amount: 2304
+      menu-title: "<dark_gray>Buy orders"
+  scoreboard:
+    enabled: true
+    # Not available on Folia, which has no scoreboard API. The module disables itself there
+    # rather than failing, so the Folia rollback stays usable.
+    # Takes the same placeholders as the lines below.
+    title: "<white><player>"
+    # How often the sidebar redraws, in ticks. 20 = once a second.
+    update-ticks: 20
+    disabled-worlds: []
+    # Placeholders: <player> <rank> <balance> <coins> <online> <max> <world>. Max 15 lines.
+    lines:
+    - "<gold><balance>"
+    - "<aqua><coins>"
+  staff:
+    enabled: true
+    # A staff chat line. <player> is the sender (Console from the console), <message> is plain text.
+    chat-format: "<dark_aqua>[Staff]</dark_aqua> <aqua><player></aqua> <dark_gray>»</dark_gray> <white><message></white>"
+    # Added to a vanished player's tab name. Only staff can see that entry at all.
+    vanish-tab-marker: " <gray>[V]</gray>"
+  # G14: /perf, and a staff alert when ticks stay slow.
+  monitor:
+    enabled: true
+    # Alert hyzen.staff.alerts holders when Paper's 5s average tick time stays above alert-mspt for
+    # alert-after-seconds. 50 ms is where the server can no longer hold 20 TPS.
+    alert-mspt: 50
+    alert-after-seconds: 30
+    # Lag that lasts is alerted again at most this often.
+    alert-cooldown-minutes: 10
+    # Optional: the same alert to Discord. Unset or blank means in-game only.
+    discord-webhook: "${HYZEN_OPS_WEBHOOK}"
+    # /perf lagtest holds the tick thread to prove the alert. Test servers only.
+    lag-test: false
+  welcome:
+    enabled: true
+    # The [+] and [-] chat lines on join and quit; the first-join welcome shows either way.
+    join-leave-messages: false
+    # Show the player's LuckPerms rank prefix in join/leave lines, matching chat.
+    show-rank-in-join-leave: true
+    # Sent once to a new player when their first RTP lands, or after the fallback if it never does.
+    guide-delay-ticks: 0
+    guide-fallback-seconds: 20
+    first-join-message:
+      - "<dark_gray><st>                                        </st>"
+      - "<gold><bold>Welcome to Hyzen SMP, <player></bold></gold>"
+      - "<gray>Fair-play survival, PvP on. Don't like this spot? <click:run_command:/rtp><white>[/rtp]</white></click>"
+      - "<click:suggest_command:/sethome><white>[/sethome]</white></click> <gray>save this spot  <click:run_command:/rules><white>[/rules]</white></click> <gray>read first"
+      - "<click:run_command:/sell><white>[/sell]</white></click> <gray>items for money  <click:run_command:/shop><white>[/shop]</white></click> <gray>browse"
+      - "<click:run_command:/ah><white>[/ah]</white></click> <gray>trade with players  <click:run_command:/settings><white>[/settings]</white></click> <gray>your toggles"
+    # Shown by /rules. Plain config text, edit freely. Un-prefixed, MiniMessage.
+    rules:
+      - "<dark_gray><st>                                        </st>"
+      - "<gold><bold>Hyzen SMP Rules</bold></gold>"
+      - "<gray>1. <white>No cheating.</white> No hacked clients, x-ray, macros or exploits."
+      - "<gray>2. <white>No duping,</white> except TNT, carpet and rail dupers. Report bugs instead of using them."
+      - "<gray>3. <white>Be decent.</white> No harassment, hate speech or spam."
+      - "<gray>4. <white>No advertising</white> other servers."
+      - "<gray>5. <white>No alt abuse</white> to dodge punishments or farm rewards."
+      - "<gray>6. <white>PvP is on.</white> Losing your stuff in a fair fight is not a rule break."
+      - "<gray>7. <white>Staff decisions are final.</white> Appeal in Discord, do not argue in chat."
+      - "<dark_gray><st>                                        </st>"
+  # /ban, /unban, /banhistory, /banrollback. Needs storage.type: postgres; without it nobody is kept out.
+  moderation:
+    enabled: true
+    # Last line of the ban screen (MiniMessage).
+    appeal: "Appeal in our Discord."
+    max-days: 3650
+  # S44/S45: swear filter on chat, /msg, /r, the commands below, AH listing names, signs and anvil renames.
+  # Every block is a warning; warnings-to-mute live ones mute automatically. Warnings and mutes need postgres.
+  chatfilter:
+    enabled: true
+    warnings-to-mute: 3
+    warning-decay-days: 7
+    auto-mute: 24h
+    # Longest /mute staff may give.
+    max-mute-days: 365
+    signs: true
+    anvils: true
+    # Commands whose arguments are chat text: filtered, and refused while muted. HyzenCore's /msg and /r are always covered.
+    commands: [me, teammsg, tm, "minecraft:me", "minecraft:msg", "minecraft:tell", "minecraft:w", "minecraft:teammsg", "minecraft:tm"]
+    # Matching ignores capitals, accents, repeats (fuuuck), leetspeak (sh1t, $hit) and gaps (s h i t, s.h.i.t).
+    # word: the whole word, plus plural s/es. word*: words starting with it. *word: ending with it. *word*: anywhere.
+    words:
+      - "*fuck*"
+      - "fuk*"
+      - "fck*"
+      - "fk*"
+      - "stfu"
+      - "gtfo"
+      - "*shit*"
+      - "bitch*"
+      - "*bitch"
+      - "cunt*"
+      - "ass"
+      - "asshole*"
+      - "arse"
+      - "arsehole*"
+      - "dumbass*"
+      - "jackass*"
+      - "smartass*"
+      - "bastard*"
+      - "dick"
+      - "dickhead*"
+      - "cock"
+      - "cocksucker*"
+      - "pussy"
+      - "pussies"
+      - "whore*"
+      - "slut*"
+      - "piss*"
+      - "wank*"
+      - "twat*"
+      - "bollocks"
+      - "dildo*"
+      - "cum"
+      - "cumshot*"
+      - "jizz*"
+      - "nigger*"
+      - "nigga*"
+      - "faggot*"
+      - "fag"
+      - "retard*"
+      - "tranny"
+      - "kys"
+    # Words that contain a listed one but are fine. Compared as whole words, repeats ignored.
+    allow:
+      - "shiitake"
+      - "fukushima"
+      - "retardant"
+      - "retardants"
+      - "retardation"
+      - "niggard"
+      - "niggardly"
+      - "pissarro"
+  shop:
+    enabled: true
+    # Title of the /shop hub (MiniMessage).
+    menu-title: "<dark_gray>Shop"
+    # /sell window, /worth list and /sellhistory titles (MiniMessage).
+    sell-title: "<dark_gray>Sell items"
+    worth-title: "<dark_gray>Item prices"
+    history-title: "<dark_gray>Your sales"
+    # The hub shows one button per category at `slot` (0-26, a 3-row chest). Each category opens its
+    # own page. Item prices are per single item: `buy` (cost) and/or `sell` (paid per one sold).
+    # Include only `sell` to make an item sell-only. `amount` is how many one left-click buys
+    # (default 1). Layout mirrors DonutSMP's End / Nether / Gear / Food shop, plus Materials.
+    # /sell and /sellall use the first listing of a material, so keep a repeated item's prices equal.
+    categories:
+      end:
+        title: "<dark_purple>Shop - End"
+        icon: END_STONE
+        slot: 11
+        items:
+          ENDER_CHEST:    { buy: 300 }
+          ENDER_PEARL:    { buy: 25 }
+          END_STONE:      { buy: 2,   amount: 16 }
+          DRAGON_BREATH:  { buy: 120 }
+          END_ROD:        { buy: 12 }
+          CHORUS_FRUIT:   { buy: 6 }
+          POPPED_CHORUS_FRUIT: { buy: 4 }
+          SHULKER_SHELL:  { buy: 120 }
+          SHULKER_BOX:    { buy: 300 }
+      nether:
+        title: "<red>Shop - Nether"
+        icon: NETHER_WART_BLOCK
+        slot: 12
+        items:
+          BLAZE_ROD:      { buy: 20 }
+          NETHER_WART:    { buy: 4 }
+          GLOWSTONE_DUST: { buy: 3 }
+          MAGMA_CREAM:    { buy: 10 }
+          GHAST_TEAR:     { buy: 60 }
+          QUARTZ:         { buy: 6,    sell: 2 }
+          SOUL_SAND:      { buy: 3 }
+          MAGMA_BLOCK:    { buy: 6 }
+          CRYING_OBSIDIAN: { buy: 50 }
+          NETHERRACK:     { sell: 0.1 }
+      gear:
+        title: "<gold>Shop - Gear"
+        icon: TOTEM_OF_UNDYING
+        slot: 13
+        # Buy-only on purpose: bare /sellall sells every sellable stack, so a player dumping
+        # cobblestone after a fight would lose their pearls, gapples and totems.
+        items:
+          OBSIDIAN:       { buy: 40,   sell: 15 }
+          END_CRYSTAL:    { buy: 120 }
+          RESPAWN_ANCHOR: { buy: 350 }
+          GLOWSTONE:      { buy: 12 }
+          TOTEM_OF_UNDYING: { buy: 500 }
+          ENDER_PEARL:    { buy: 25 }
+          GOLDEN_APPLE:   { buy: 250 }
+          EXPERIENCE_BOTTLE: { buy: 30 }
+          ARROW:          { buy: 2,    amount: 16 }
+      food:
+        title: "<green>Shop - Food"
+        icon: COOKED_BEEF
+        slot: 14
+        items:
+          POTATO:         { buy: 2,    sell: 0.5 }
+          SWEET_BERRIES:  { buy: 2 }
+          MELON_SLICE:    { buy: 1 }
+          CARROT:         { buy: 2,    sell: 0.5 }
+          APPLE:          { buy: 3 }
+          COOKED_CHICKEN: { buy: 4 }
+          COOKED_BEEF:    { buy: 5,    sell: 2 }
+          GOLDEN_CARROT:  { buy: 12 }
+          GOLDEN_APPLE:   { buy: 250 }
+          BREAD:          { buy: 3,    sell: 1 }
+      materials:
+        title: "<gray>Shop - Materials"
+        icon: IRON_INGOT
+        slot: 15
+        items:
+          # Wood / farming
+          OAK_LOG:        { buy: 4,    sell: 1 }
+          OAK_PLANKS:     { buy: 1,    sell: 0.25 }
+          WHEAT:          { buy: 2,    sell: 0.5 }
+          SUGAR_CANE:     { buy: 2,    sell: 0.5 }
+          BAMBOO:         { buy: 1,    sell: 0.2 }
+          # Stone / building
+          COBBLESTONE:    { buy: 2,    sell: 0.5 }
+          STONE:          { buy: 3,    sell: 0.75 }
+          DIRT:           { sell: 0.05 }
+          SAND:           { buy: 2,    sell: 0.5 }
+          GRAVEL:         { buy: 2,    sell: 0.5 }
+          TORCH:          { buy: 1 }
+          # Ores / ingots
+          COAL:           { buy: 5,    sell: 2 }
+          RAW_IRON:       { buy: 8,    sell: 3 }
+          IRON_INGOT:     { buy: 10,   sell: 4 }
+          RAW_GOLD:       { buy: 12,   sell: 5 }
+          GOLD_INGOT:     { buy: 15,   sell: 6 }
+          RAW_COPPER:     { buy: 4,    sell: 1.5 }
+          COPPER_INGOT:   { buy: 5,    sell: 2 }
+          REDSTONE:       { buy: 4,    sell: 1.5 }
+          LAPIS_LAZULI:   { buy: 6,    sell: 2 }
+          DIAMOND:        { buy: 100,  sell: 50 }
+          EMERALD:        { buy: 80,   sell: 40 }
+          NETHERITE_SCRAP: { buy: 400, sell: 200 }
+          # Mob drops
+          ROTTEN_FLESH:   { sell: 0.1 }
+          BONE:           { buy: 3,    sell: 1 }
+          STRING:         { buy: 3,    sell: 1 }
+          GUNPOWDER:      { buy: 6,    sell: 2 }
+          SPIDER_EYE:     { sell: 1 }
+          SLIME_BALL:     { buy: 8,    sell: 3 }
+          LEATHER:        { buy: 6,    sell: 2 }
+  anticheat:
+    enabled: true
+    # /sus evidence in Postgres. On the file backend flags live in memory and are lost on restart.
+    retention-days: 30
+    flush-seconds: 5
+    auto-totem:
+      enabled: true
+      # Flags a re-totem faster than this after subtracting ping. Humans react in 150 ms at best.
+      threshold-ms: 150
+      compensate-ping: true
+      watch-ticks: 40
+    totempop:
+      window-seconds: 5
+  # /leaderboard. Needs storage.type: postgres. Periods reset at 00:00 UTC: daily, Mondays, the 1st.
+  leaderboards:
+    enabled: true
+    # Money and kills show within a second. This is only the full rebuild from Postgres that saves stats and catches anything missed.
+    refresh-seconds: 60
+    # How often online players' playtime is re-read onto the boards.
+    playtime-seconds: 5
+    default-category: money
+    default-period: daily
+    exclude:
+      permission: hyzen.leaderboards.exempt
+      vanished: true
+    announce-winners:
+      enabled: true
+      places: 3
+    results-kept: 10
+    # Test servers only: shifts the reset clock, read live, so a reload can put a boundary seconds away.
+    test-clock-offset-seconds: 0
+  protection:
+    enabled: true
+    # Seconds, for everyone including staff. Vanilla's own: pearl 1, wind charge 0.5, chorus fruit 1.
+    item-cooldowns:
+      WIND_CHARGE: 5
+      ENDER_EYE: 10
+      CHORUS_FRUIT: 2
+    # place, break, pickup, drop, use or all. hyzen.protection.bypass is exempt.
+    banned-items:
+      BEDROCK: [place, break]
+      BARRIER: [pickup, drop, place]
+      COMMAND_BLOCK: [all]
+      CHAIN_COMMAND_BLOCK: [all]
+      REPEATING_COMMAND_BLOCK: [all]
+      COMMAND_BLOCK_MINECART: [all]
+    # New ones are refused past the cap; ones already there stay. 0 turns a kind off.
+    entity-caps:
+      minecarts: 32
+      boats: 16
+      armor-stands: 32
+    # Oldest go first; never named items or ones within 2 blocks of a player.
+    ground-items:
+      enabled: true
+      max-per-chunk: 300
+      check-seconds: 60
+      warning-seconds: 15
+  # Needs storage.type: postgres. A reward item that is gear, has PvP value or that /sell buys is skipped at boot (#116).
+  rewards:
+    enabled: true
+    menu-title: "<dark_gray>Daily rewards"
+    check-seconds: 60
+    remind-on-join: true
+    # Tests only: shifts the reward clock so a bot can step into tomorrow. Keep 0 on the box.
+    clock-offset-hours: 0
+    starter-kit:
+      STONE_PICKAXE: 1
+      STONE_AXE: 1
+      STONE_SHOVEL: 1
+      COOKED_CHICKEN: 12
+      CRAFTING_TABLE: 1
+    # One at a time, in this order, each paid once. Types: sethome, sell, daily. Items only (#50).
+    goals:
+      sethome:
+        text: "Save a spot with <white>/sethome</white>."
+        items: { TORCH: 16 }
+      sell:
+        text: "Sell something with <white>/sell</white>."
+        items: { BAKED_POTATO: 12 }
+      daily:
+        text: "Claim your first <white>/daily</white> reward."
+        items: { CHEST: 2 }
+    # G1 (#51): lifetime /sell earnings -> one-off bonus, only before window-minutes of playtime.
+    new-player-bonus:
+      window-minutes: 120
+      milestones:
+        25: 25
+        100: 50
+        250: 75
+    # Streak day -> reward, repeating after the last day. money: works, but stays 0 until a sink exists (#49).
+    daily:
+      1: { items: { COOKED_CHICKEN: 8 } }
+      2: { items: { TORCH: 16 } }
+      3: { items: { GLASS: 16 } }
+      4: { items: { BAKED_POTATO: 12 } }
+      5: { items: { CHEST: 2 } }
+      6: { items: { LANTERN: 4 } }
+      7: { items: { NAME_TAG: 1, GOLDEN_CARROT: 8 } }
+    # Minutes played -> one-off reward. None by the owner's decision (2026-11-03): no items for time played.
+    playtime: {}
+  # Hyzen Coins (#163-#165): a second currency in whole coins, earned by playing, never sold. Needs storage.type: postgres.
+  coins:
+    enabled: true
+    symbol: "HC"
+    # Decimals work (0.5 = 30s). Each tier's thresholds count distinct blocks within the window (#164).
+    minutes-per-coin:
+      afk: 10
+      moving: 8
+      blocks: 6
+      fighting: 5
+    activity-window-seconds: 60
+    save-seconds: 60
+    one-account-per-ip: true
+    earn-while-vanished: false
+    notify-earn: true
+    moving:
+      min-blocks: 12
+      min-look-changes: 3
+      require-input: true
+    blocks:
+      min-positions: 6
+    fighting:
+      min-hits: 3
+      min-positions: 3
+    autoclicker:
+      samples: 12
+      max-same-ratio: 0.8
+      penalty-seconds: 300
+    # HC3 (#165). limit = buys per player, stock = buys server-wide, each per window-hours (0 = ever); 0 = no cap.
+    shop:
+      title: "<dark_gray>Hyzen Coin Shop"
+      items:
+        netherite_ingot: { material: NETHERITE_INGOT, price: 75 }
+        netherite_template: { material: NETHERITE_UPGRADE_SMITHING_TEMPLATE, price: 40 }
+        elytra: { material: ELYTRA, price: 200, limit: 1, window-hours: 168 }
+        enchanted_golden_apple: { material: ENCHANTED_GOLDEN_APPLE, price: 100, limit: 1, window-hours: 24 }
+        mending_book: { material: ENCHANTED_BOOK, price: 60, name: "<light_purple>Mending book", enchantments: { mending: 1 } }
+        shulker_shells: { material: SHULKER_SHELL, amount: 2, price: 25 }
+        experience_bottles: { material: EXPERIENCE_BOTTLE, amount: 16, price: 10 }
+  # S12 (#67): /bounty. Needs storage.type: postgres. Bounties never expire and players cannot take one back.
+  bounty:
+    enabled: true
+    menu-title: "<dark_gray>Bounties"
+    min-amount: 100
+    # Charged on top of the bounty and paid to nobody. 0 = no fee.
+    fee-percent: 0
+    # A kill pays nothing if killer and target share an address now or within ip-history-days (0 = now only).
+    block-same-ip: true
+    ip-history-days: 30
+  # G9 (#43): /friend. Needs storage.type: postgres. Requests must be accepted; friends hear when you join or leave.
+  friends:
+    enabled: true
+    menu-title: "<dark_gray>Friends"
+    max-friends: 100
+    # Requests you sent that are still waiting.
+    max-pending-requests: 20
+  # G9 (#43): /party. Memory only: a party ends when no member is online or one member is left.
+  party:
+    enabled: true
+    max-size: 8
+    invite-seconds: 60
+    # false: party members cannot hurt each other.
+    friendly-fire: false
+    chat-format: "<light_purple>[Party]</light_purple> <white><player></white> <dark_gray>»</dark_gray> <white><message></white>"
+  # G9 (#43): /clan. Needs storage.type: postgres. An owner and members; the tag shows before the name in chat.
+  clans:
+    enabled: true
+    max-members: 20
+    # Charged once at /clan create and paid to nobody; not refunded on disband. 0 = free.
+    creation-cost: 0
+    invite-seconds: 120
+    # Names and tags nobody may take, compared ignoring capitals.
+    reserved-names: [admin, staff, mod, mods, owner, helper, hyzen, server, console]
+    chat-tag: "<dark_gray>[</dark_gray><aqua><tag></aqua><dark_gray>]</dark_gray> "
+    chat-format: "<aqua>[Clan]</aqua> <white><player></white> <dark_gray>»</dark_gray> <white><message></white>"
+  # S16 (#65): /crates and /cosmetics. Needs storage.type: postgres. Keys hold cosmetics only, never gear, money or XP.
+  crates:
+    enabled: true
+    menu-title: "<dark_gray>Crates"
+    spin-title: "<dark_gray>Opening a key..."
+    cosmetics-title: "<dark_gray>Your cosmetics"
+    # Paid to nobody: this is a money sink. Minimum 0.01. A changed price applies to keys bought after the change.
+    # Once a player owns every cosmetic, their unopened bought keys are refunded what they cost; free keys are kept.
+    key-price: 5000
+    # Share of what a bought key cost that a duplicate gives back. Free keys (/crates give) give nothing back.
+    duplicate-refund-percent: 25
+    # Getting a new cosmetic of this tier is announced to the server. "" = never.
+    announce-tier: legendary
+    # A tier's weight is its share of keys; a tier with no cosmetics is left out of the roll.
+    tiers:
+      common: { label: "Common", color: "<white>", weight: 70 }
+      rare: { label: "Rare", color: "<aqua>", weight: 25 }
+      legendary: { label: "Legendary", color: "<gold>", weight: 5 }
+    # Ids are stored per player: renaming one takes it from everyone who owns it.
+    tags:
+      rookie: { name: "Rookie", tier: common, tag: "<green>[Rookie]" }
+      miner: { name: "Miner", tier: common, tag: "<gray>[Miner]" }
+      farmer: { name: "Farmer", tier: common, tag: "<yellow>[Farmer]" }
+      builder: { name: "Builder", tier: common, tag: "<gold>[Builder]" }
+      explorer: { name: "Explorer", tier: rare, tag: "<aqua>[Explorer]" }
+      hunter: { name: "Hunter", tier: rare, tag: "<red>[Hunter]" }
+      legend: { name: "Legend", tier: legendary, tag: "<gradient:#ffd700:#ff8c00>[Legend]</gradient>" }
+      mythic: { name: "Mythic", tier: legendary, tag: "<gradient:#b24bf3:#5ee7ff>[Mythic]</gradient>" }
+    # particle: a Bukkit particle that takes no extra data. count: particles per step, 1 to 10.
+    trails:
+      sparkles: { name: "Sparkles", tier: common, particle: HAPPY_VILLAGER, count: 2, icon: EMERALD }
+      notes: { name: "Notes", tier: common, particle: NOTE, count: 1, icon: NOTE_BLOCK }
+      petals: { name: "Petals", tier: common, particle: CHERRY_LEAVES, count: 2, icon: PINK_PETALS }
+      snow: { name: "Snow", tier: common, particle: SNOWFLAKE, count: 2, icon: SNOWBALL }
+      flames: { name: "Flames", tier: rare, particle: FLAME, count: 2, icon: BLAZE_POWDER }
+      hearts: { name: "Hearts", tier: rare, particle: HEART, count: 1, icon: RED_DYE }
+      soul_flames: { name: "Soul flames", tier: legendary, particle: SOUL_FIRE_FLAME, count: 2, icon: SOUL_LANTERN }
+      starlight: { name: "Starlight", tier: legendary, particle: END_ROD, count: 2, icon: END_ROD }
